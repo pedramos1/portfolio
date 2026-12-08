@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Contact | Pedro's Portfolio</title>
+    <link rel="stylesheet" href="style.css" />
+
+    <!-- Checks local storage and applies the saved theme before the page renders to prevent a flash of unstyled content. -->
+    <script>
+      try {
+        const savedTheme = localStorage.getItem("portfolioTheme");
+
+        if (savedTheme === "light" || savedTheme === "dark") {
+          document.documentElement.setAttribute("data-theme", savedTheme);
+        }
+      } catch (error) {
+        console.warn("Theme preference could not be loaded.");
+      }
+    </script>
+  </head>
+  <body>
+    <button
+      type="button"
+      class="settings-button"
+      aria-label="Open appearance settings"
+      aria-haspopup="dialog"
+      aria-controls="settings-dialog"
+    >
+      <svg aria-hidden="true" viewBox="0 0 24 24" focusable="false">
+        <path
+          d="M19.14,12.94a7.43,7.43,0,0,0,.05-.94,7.43,7.43,0,0,0-.05-.94l2.03-1.58a.49.49,0,0,0,.12-.64l-1.92-3.32a.49.49,0,0,0-.61-.22l-2.39.96a7.28,7.28,0,0,0-1.63-.94L14.38,2.8A.49.49,0,0,0,13.89,2H10.05a.49.49,0,0,0-.49.4L9.2,4.94a7.28,7.28,0,0,0-1.63.94L5.18,4.92a.49.49,0,0,0-.61.22L2.65,8.46a.49.49,0,0,0,.12.64L4.8,10.68a7.43,7.43,0,0,0-.05.94,7.43,7.43,0,0,0,.05.94L2.77,14.14a.49.49,0,0,0-.12.64L4.57,18.1a.49.49,0,0,0,.61.22l2.39-.96a7.28,7.28,0,0,0,1.63.94l.36,2.54a.49.49,0,0,0,.49.4h3.84a.49.49,0,0,0,.49-.4l.36-2.54a7.28,7.28,0,0,0,1.63-.94l2.39.96a.49.49,0,0,0,.61-.22l1.92-3.32a.49.49,0,0,0-.12-.64ZM12,15.5A3.5,3.5,0,1,1,15.5,12,3.5,3.5,0,0,1,12,15.5Z"
+        />
+      </svg>
+    </button>
+
+    <header>
+      <h1>Contact Me</h1>
+      <nav>
+        <a href="index.html">Home</a>
+        <a href="about.html">About Me</a>
+        <a href="projects.html">Projects</a>
+        <a href="contact.html" aria-current="page">Contact</a>
+      </nav>
+    </header>
+
+    <main>
+      <section>
+        <h2>Get in Touch</h2>
+        <img
+          class="contact-icon"
+          src="images/contact-icon.jpg"
+          alt="Envelope contact icon"
+        />
+        <p>
+          If you would like to connect regarding software development,
+          coursework, or collaboration opportunities, you can reach out via the
+          channels below:
+        </p>
+        <ul>
+          <li>
+            <strong>Email:</strong>
+            <a href="mailto:pedramos1@my.lonestar.edu"
+              >pedramos1@my.lonestar.edu</a
+            >
+          </li>
+          <li>
+            <strong>LinkedIn:</strong>
+            <a
+              href="https://www.linkedin.com/in/pedro-ramos-48b240437"
+              target="_blank"
+              rel="noopener noreferrer"
+              >linkedin.com/in/pedro-ramos-48b240437</a
+            >
+          </li>
+          <li>
+            <strong>GitHub:</strong>
+            <a
+              href="https://github.com/pedramos1"
+              target="_blank"
+              rel="noopener noreferrer"
+              >github.com/pedramos1</a
+            >
+          </li>
+        </ul>
+      </section>
+
+      <section id="contact-form-section" aria-labelledby="contact-form-heading">
+        <h2 id="contact-form-heading">Send a Message</h2>
+        <p>Complete the contact form below.</p>
+        <form id="contact-form" novalidate>
+          <div class="form-group">
+            <label for="name">Name</label>
+            <input
+              type="text"
+              id="name"
+              name="name"
+              autocomplete="name"
+              aria-describedby="name-error"
+              aria-invalid="false"
+            />
+            <p id="name-error" class="form-error"></p>
+          </div>
+          <div class="form-group">
+            <label for="email">Email Address</label>
+            <input
+              type="email"
+              id="email"
+              name="email"
+              autocomplete="email"
+              aria-describedby="email-error"
+              aria-invalid="false"
+            />
+            <p id="email-error" class="form-error"></p>
+          </div>
+          <div class="form-group">
+            <label for="message">Message</label>
+            <textarea
+              id="message"
+              name="message"
+              rows="6"
+              aria-describedby="message-help message-error"
+              aria-invalid="false"
+            ></textarea>
+            <p id="message-help" class="form-help">
+              Enter at least 10 characters.
+            </p>
+            <p id="message-error" class="form-error"></p>
+          </div>
+          <button type="submit">Validate Message</button>
+        </form>
+        <p
+          id="form-status"
+          class="form-status"
+          role="status"
+          aria-live="polite"
+        ></p>
+      </section>
+
+      <section id="campus-location">
+        <h2>Campus Location</h2>
+        <p>
+          I currently attend Lone Star College-Kingwood as a student in the
+          Computer Programming Specialist program. The map below shows the
+          public location of the main campus I attend.
+        </p>
+        <!-- This iframe displays the public campus location instead of a private residential address. -->
+        <iframe
+          class="campus-map"
+          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3453.403648246066!2d-95.26136040000002!3d30.0539622!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x86474d2d1c789f01%3A0x9ae73619e2f1c532!2sLone%20Star%20College-Kingwood!5e0!3m2!1sen!2sus!4v1790618173534!5m2!1sen!2sus"
+          title="Map showing the public location of Lone Star College-Kingwood"
+          loading="lazy"
+          referrerpolicy="strict-origin-when-cross-origin"
+          allowfullscreen
+        ></iframe>
+      </section>
+    </main>
+
+    <dialog id="settings-dialog" aria-labelledby="settings-heading">
+      <h2 id="settings-heading">Appearance Settings</h2>
+
+      <fieldset>
+        <legend>Choose a Theme</legend>
+
+        <label>
+          <input type="radio" name="theme" value="standard" />
+          Standard: Racing Green
+        </label>
+
+        <label>
+          <input type="radio" name="theme" value="light" />
+          Light: Porcelain
+        </label>
+
+        <label>
+          <input type="radio" name="theme" value="dark" />
+          Dark: Studio Graphite
+        </label>
+      </fieldset>
+
+      <button type="button" class="close-settings">Close</button>
+    </dialog>
+
+    <footer>
+      <p>Beginning Web Programming Portfolio &copy; 2026</p>
+    </footer>
+
+    <script src="script.js"></script>
+  </body>
+</html>

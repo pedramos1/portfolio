@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Pedro's Portfolio | Home</title>
+    <link rel="stylesheet" href="style.css" />
+
+    <!-- Checks local storage and applies the saved theme before the page renders to prevent a flash of unstyled content. -->
+    <script>
+      try {
+        const savedTheme = localStorage.getItem("portfolioTheme");
+
+        if (savedTheme === "light" || savedTheme === "dark") {
+          document.documentElement.setAttribute("data-theme", savedTheme);
+        }
+      } catch (error) {
+        console.warn("Theme preference could not be loaded.");
+      }
+    </script>
+  </head>
+  <body>
+    <button
+      type="button"
+      class="settings-button"
+      aria-label="Open appearance settings"
+      aria-haspopup="dialog"
+      aria-controls="settings-dialog"
+    >
+      <svg aria-hidden="true" viewBox="0 0 24 24" focusable="false">
+        <path
+          d="M19.14,12.94a7.43,7.43,0,0,0,.05-.94,7.43,7.43,0,0,0-.05-.94l2.03-1.58a.49.49,0,0,0,.12-.64l-1.92-3.32a.49.49,0,0,0-.61-.22l-2.39.96a7.28,7.28,0,0,0-1.63-.94L14.38,2.8A.49.49,0,0,0,13.89,2H10.05a.49.49,0,0,0-.49.4L9.2,4.94a7.28,7.28,0,0,0-1.63.94L5.18,4.92a.49.49,0,0,0-.61.22L2.65,8.46a.49.49,0,0,0,.12.64L4.8,10.68a7.43,7.43,0,0,0-.05.94,7.43,7.43,0,0,0,.05.94L2.77,14.14a.49.49,0,0,0-.12.64L4.57,18.1a.49.49,0,0,0,.61.22l2.39-.96a7.28,7.28,0,0,0,1.63.94l.36,2.54a.49.49,0,0,0,.49.4h3.84a.49.49,0,0,0,.49-.4l.36-2.54a7.28,7.28,0,0,0,1.63-.94l2.39.96a.49.49,0,0,0,.61-.22l1.92-3.32a.49.49,0,0,0-.12-.64ZM12,15.5A3.5,3.5,0,1,1,15.5,12,3.5,3.5,0,0,1,12,15.5Z"
+        />
+      </svg>
+    </button>
+
+    <header>
+      <h1>Pedro Brandon Ramos</h1>
+      <p>Computer Programming Specialist Student</p>
+      <nav>
+        <a href="index.html" aria-current="page">Home</a>
+        <a href="about.html">About Me</a>
+        <a href="projects.html">Projects</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+    </header>
+
+    <main>
+      <section>
+        <h2>Welcome to My Portfolio</h2>
+        <p>
+          Hello, my name is Pedro Brandon Ramos. I am a sophomore at Lone Star
+          College, where I am enrolled in the Computer Programming Specialist
+          program, pursuing my Associate of Applied Science degree. Through my
+          education, I have gained a deep fascination and respect for coding.
+        </p>
+        <p>
+          My short-term goal is to strengthen my foundation in web programming,
+          while my long-term goal is to complete my degree program.
+          Professionally, I aim to work at Ableton, the digital audio
+          workstation company, to help drive the future of music production
+          technology forward.
+        </p>
+        <img
+          class="workspace-image"
+          src="images/workspace.jpg"
+          alt="A clean desk and laptop setup for software development"
+        />
+      </section>
+    </main>
+
+    <dialog id="settings-dialog" aria-labelledby="settings-heading">
+      <h2 id="settings-heading">Appearance Settings</h2>
+
+      <fieldset>
+        <legend>Choose a Theme</legend>
+
+        <label>
+          <input type="radio" name="theme" value="standard" />
+          Standard: Racing Green
+        </label>
+
+        <label>
+          <input type="radio" name="theme" value="light" />
+          Light: Porcelain
+        </label>
+
+        <label>
+          <input type="radio" name="theme" value="dark" />
+          Dark: Studio Graphite
+        </label>
+      </fieldset>
+
+      <button type="button" class="close-settings">Close</button>
+    </dialog>
+
+    <footer>
+      <p>Beginning Web Programming Portfolio &copy; 2026</p>
+    </footer>
+
+    <script src="script.js"></script>
+  </body>
+</html>

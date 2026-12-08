@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Projects | Pedro's Portfolio</title>
+    <link rel="stylesheet" href="style.css" />
+
+    <!-- Checks local storage and applies the saved theme before the page renders to prevent a flash of unstyled content. -->
+    <script>
+      try {
+        const savedTheme = localStorage.getItem("portfolioTheme");
+
+        if (savedTheme === "light" || savedTheme === "dark") {
+          document.documentElement.setAttribute("data-theme", savedTheme);
+        }
+      } catch (error) {
+        console.warn("Theme preference could not be loaded.");
+      }
+    </script>
+  </head>
+  <body>
+    <button
+      type="button"
+      class="settings-button"
+      aria-label="Open appearance settings"
+      aria-haspopup="dialog"
+      aria-controls="settings-dialog"
+    >
+      <svg aria-hidden="true" viewBox="0 0 24 24" focusable="false">
+        <path
+          d="M19.14,12.94a7.43,7.43,0,0,0,.05-.94,7.43,7.43,0,0,0-.05-.94l2.03-1.58a.49.49,0,0,0,.12-.64l-1.92-3.32a.49.49,0,0,0-.61-.22l-2.39.96a7.28,7.28,0,0,0-1.63-.94L14.38,2.8A.49.49,0,0,0,13.89,2H10.05a.49.49,0,0,0-.49.4L9.2,4.94a7.28,7.28,0,0,0-1.63.94L5.18,4.92a.49.49,0,0,0-.61.22L2.65,8.46a.49.49,0,0,0,.12.64L4.8,10.68a7.43,7.43,0,0,0-.05.94,7.43,7.43,0,0,0,.05.94L2.77,14.14a.49.49,0,0,0-.12.64L4.57,18.1a.49.49,0,0,0,.61.22l2.39-.96a7.28,7.28,0,0,0,1.63.94l.36,2.54a.49.49,0,0,0,.49.4h3.84a.49.49,0,0,0,.49-.4l.36-2.54a7.28,7.28,0,0,0,1.63-.94l2.39.96a.49.49,0,0,0,.61-.22l1.92-3.32a.49.49,0,0,0-.12-.64ZM12,15.5A3.5,3.5,0,1,1,15.5,12,3.5,3.5,0,0,1,12,15.5Z"
+        />
+      </svg>
+    </button>
+
+    <header>
+      <h1>My Projects</h1>
+      <nav>
+        <a href="index.html">Home</a>
+        <a href="about.html">About Me</a>
+        <a href="projects.html" aria-current="page">Projects</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+    </header>
+
+    <main>
+      <section id="project-filter" aria-labelledby="filter-heading">
+        <h2 id="filter-heading">Filter Projects</h2>
+        <div class="filter-controls">
+          <button type="button" data-filter="all" aria-pressed="true">
+            All Projects
+          </button>
+          <button type="button" data-filter="python" aria-pressed="false">
+            Python
+          </button>
+          <button type="button" data-filter="cpp" aria-pressed="false">
+            C++
+          </button>
+          <button type="button" data-filter="web" aria-pressed="false">
+            Web Programming
+          </button>
+        </div>
+        <p id="filter-status" role="status" aria-live="polite">
+          Showing all projects.
+        </p>
+      </section>
+
+      <section id="python-projects">
+        <h2>Python Development</h2>
+        <img
+          class="project-logo"
+          src="images/python-logo.jpg"
+          alt="Python programming logo"
+        />
+        <article class="project-card">
+          <h3>Enterprise Payroll &amp; Annuity Calculator</h3>
+          <p>
+            A Python application designed to process weekly payroll, calculating
+            gross pay, tax deductions, and employer-matched annuity
+            contributions while generating a professional weekly paycheck report
+            based on dynamic employee inputs.
+          </p>
+        </article>
+        <article class="project-card">
+          <h3>Advanced Contact List Search</h3>
+          <p>
+            A Python search utility that traverses parallel arrays to locate and
+            retrieve contact information, successfully handling multiple dynamic
+            matches and outputting tabulated index results.
+          </p>
+        </article>
+        <article class="project-card">
+          <h3>Automotive Sales &amp; Profit Tracker</h3>
+          <p>
+            A modular Python application that utilizes custom parameter-driven
+            functions to process car sales, calculate tax liabilities, and
+            execute iterative data storage for net profit margins.
+          </p>
+        </article>
+      </section>
+
+      <section id="cpp-projects">
+        <h2>C++ Development</h2>
+        <img
+          class="project-logo"
+          src="images/cpp-logo.jpg"
+          alt="C++ development logo"
+        />
+        <article class="project-card">
+          <h3>Dynamic Array Manager</h3>
+          <p>
+            A class-based C++ application that manages a dynamically allocated
+            integer array with automatic capacity resizing, insertion, removal,
+            updating, and indexed access. The program demonstrates pointers,
+            references, function and operator overloading, input validation,
+            exception handling, and safe memory cleanup.
+          </p>
+        </article>
+        <article class="project-card">
+          <h3>Singly Linked List Manager</h3>
+          <p>
+            A menu-driven C++ application that implements a singly linked list
+            from scratch using a custom Node structure, a LinkedList class, and
+            dynamic memory allocation. The program supports insertion, removal,
+            traversal, search, and in-place reversal while validating complete
+            integer input and safely releasing all allocated nodes through a
+            destructor.
+          </p>
+        </article>
+        <article id="featured-cpp-project" class="featured-project">
+          <h3>Featured Project: Student Management System</h3>
+          <p>
+            This C++ application uses object-oriented programming to create and
+            manage separate student objects. The program validates user input,
+            stores student information through class methods, and calculates
+            each student's grade average.
+          </p>
+          <video class="project-video" controls preload="metadata">
+            <source
+              src="media/student-management-system-demo.mp4"
+              type="video/mp4"
+            />
+            Your browser does not support the HTML video element.
+          </video>
+          <p>
+            This 53-second demonstration begins with a brief overview of the C++
+            source code before showing the program in operation. An invalid
+            entry is intentionally entered to demonstrate input validation.
+            After the value is corrected, the program runs successfully and
+            displays the final student information and grade averages.
+          </p>
+        </article>
+      </section>
+
+      <section id="web-projects">
+        <h2>Web Programming</h2>
+        <img
+          class="project-logo"
+          src="images/html-logo.jpg"
+          alt="HTML5 web programming logo"
+        />
+        <article class="project-card">
+          <h3>Responsive and Interactive Web Programming Portfolio</h3>
+          <p>
+            A responsive multi-page portfolio developed with semantic HTML5,
+            CSS, and JavaScript to present my programming background, technical
+            skills, and completed projects. The website includes accessible
+            navigation, embedded media, responsive layouts, project-category
+            filtering, contact-form validation, and persistent theme preferences
+            to provide an interactive and consistent experience across different
+            browsers and screen sizes.
+          </p>
+        </article>
+      </section>
+    </main>
+
+    <dialog id="settings-dialog" aria-labelledby="settings-heading">
+      <h2 id="settings-heading">Appearance Settings</h2>
+
+      <fieldset>
+        <legend>Choose a Theme</legend>
+
+        <label>
+          <input type="radio" name="theme" value="standard" />
+          Standard: Racing Green
+        </label>
+
+        <label>
+          <input type="radio" name="theme" value="light" />
+          Light: Porcelain
+        </label>
+
+        <label>
+          <input type="radio" name="theme" value="dark" />
+          Dark: Studio Graphite
+        </label>
+      </fieldset>
+
+      <button type="button" class="close-settings">Close</button>
+    </dialog>
+
+    <footer>
+      <p>Beginning Web Programming Portfolio &copy; 2026</p>
+    </footer>
+
+    <script src="script.js"></script>
+  </body>
+</html>
